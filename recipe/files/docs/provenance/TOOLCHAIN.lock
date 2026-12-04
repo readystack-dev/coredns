@@ -11,7 +11,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1197,
+  "chain_id": 1459,
   "dep_bumps": [
     {
       "module": "golang.org/x/net",
@@ -77,7 +77,7 @@
       "role": "offline_builder"
     },
     {
-      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -93,9 +93,9 @@
     "go_version_required": "1.25.0",
     "ref": "v1.14.2",
     "repo": "https://github.com/coredns/coredns",
-    "source_date_epoch": 1795404131,
+    "source_date_epoch": 1796335240,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v1.14.2-CE-ubuntu24.04-r4 was cut (2026-11-23T03:22:11Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit dd1df4f5db93, dated 2026-03-06T04:49:45Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v1.14.2-CE-ubuntu24.04-r5 was cut (2026-12-03T22:00:40Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit dd1df4f5db93, dated 2026-03-06T04:49:45Z (source.commit_epoch).",
     "vendor_committed": false
   },
   "version": "v1.14.2"

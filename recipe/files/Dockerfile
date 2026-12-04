@@ -37,8 +37,8 @@ ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off
 RUN go build -trimpath -ldflags='-s -w' -o /rs-probe .
 
 # --- the chiselled rootfs, the nonroot user (distroless's: uid/gid 65532), /coredns with its file capability ---------
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS rootfs
-ARG SOURCE_DATE_EPOCH=1795404131
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS rootfs
+ARG SOURCE_DATE_EPOCH=1796335240
 # setcap (libcap2-bin; libcap2 is in the pinned base) for this stage only: vendored/debs is bind-mounted, never a layer
 RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs dpkg -i /tmp/debs/libcap2-bin_*.deb >/dev/null && \
     command -v setcap >/dev/null
@@ -60,7 +60,7 @@ RUN --mount=type=bind,source=vendored/chisel,target=/chisel set -eu; \
     rm -rf /rootfs/var/log/dpkg.log /rootfs/var/log/alternatives.log /rootfs/var/log/apt /rootfs/var/cache/ldconfig/aux-cache /rootfs/var/cache/fontconfig
 
 FROM scratch
-ARG SOURCE_DATE_EPOCH=1795404131
+ARG SOURCE_DATE_EPOCH=1796335240
 COPY --from=rootfs /rootfs/ /
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 HEALTHCHECK --interval=10s --timeout=5s --start-period=10s \
@@ -74,10 +74,14 @@ CMD ["-conf", "/etc/coredns/Corefile"]
 # the set a generated kit carries (gen_dockerfile.label_lines). Written by scripts/kit_migrations.py;
 # scripts/retarget.py re-renders it with every retarget. Never edit it by hand.
 LABEL org.opencontainers.image.title="CoreDNS"
-LABEL org.opencontainers.image.version="v1.14.2-CE-ubuntu24.04-r4"
+LABEL org.opencontainers.image.version="v1.14.2-CE-ubuntu24.04-r5"
 LABEL org.opencontainers.image.licenses="Apache-2.0"
-LABEL org.opencontainers.image.source="https://github.com/coredns/coredns"
+LABEL org.opencontainers.image.source="https://github.com/readystack-dev/coredns"
 LABEL org.opencontainers.image.vendor="ReadyStack.dev"
 LABEL org.opencontainers.image.revision="dd1df4f5db93767a44e37638df44969503b320d2"
 LABEL org.opencontainers.image.description="CoreDNS v1.14.2 built from source: the DNS server Kubernetes uses for cluster DNS, non-root (uid 65532) and able to bind port 53 through a file capability, on a chiselled Ubuntu 24.04 runtime."
+LABEL readystack.upstream.source="https://github.com/coredns/coredns"
+LABEL org.opencontainers.image.url="https://readystack.dev/products/coredns"
+LABEL org.opencontainers.image.documentation="https://github.com/readystack-dev/coredns#readme"
+LABEL org.opencontainers.image.authors="ReadyStack <contact@readystack.dev>"
 # <<< readystack OCI labels
