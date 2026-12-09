@@ -17,19 +17,19 @@
 
 # --- CoreDNS v1.14.2 (Makefile: CGO off, coremain.GitCommit stamp; plugin.cfg's generated zplugin.go/zdirectives.go are
 #     committed at the tag) -------------------------------------------------------------------------------------------
-FROM golang:1.26.11-bookworm@sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0 AS build_coredns
+FROM golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff AS build_coredns
 WORKDIR /coredns
 COPY vendored/coredns-src/ .
 ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off
 RUN mkdir -p /out && go build -trimpath -ldflags "-s -w -X github.com/coredns/coredns/coremain.GitCommit=dd1df4f" -o /out/coredns . && \
     /out/coredns -version | grep -q '^CoreDNS-1.14.2$' && ! readelf -l /out/coredns | grep -q INTERP && \
     v=$(go version /out/coredns | awk '{print $2}') && \
-    { [ "$(printf '%s\n%s\n' go1.26.11 "$v" | sort -V | head -n1)" = go1.26.11 ] || \
-      { echo "coredns was built with '$v', older than the go1.26.11 floor" >&2; exit 1; }; }
+    { [ "$(printf '%s\n%s\n' go1.26.12 "$v" | sort -V | head -n1)" = go1.26.12 ] || \
+      { echo "coredns was built with '$v', older than the go1.26.12 floor" >&2; exit 1; }; }
 
 # --- rs-probe: the HEALTHCHECK helper of the fleet's slim images (standard library only; rs-probe.go is
 #     gen_dockerfile.py's RS_PROBE_GO v2, verbatim) -----------------------------------------------------------------------
-FROM golang:1.26.11-bookworm@sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0 AS build_rs_probe
+FROM golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff AS build_rs_probe
 WORKDIR /probe
 COPY rs-probe.go main.go
 COPY rs-probe.mod go.mod
@@ -38,7 +38,7 @@ RUN go build -trimpath -ldflags='-s -w' -o /rs-probe .
 
 # --- the chiselled rootfs, the nonroot user (distroless's: uid/gid 65532), /coredns with its file capability ---------
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS rootfs
-ARG SOURCE_DATE_EPOCH=1796335240
+ARG SOURCE_DATE_EPOCH=1796783088
 # setcap (libcap2-bin; libcap2 is in the pinned base) for this stage only: vendored/debs is bind-mounted, never a layer
 RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs dpkg -i /tmp/debs/libcap2-bin_*.deb >/dev/null && \
     command -v setcap >/dev/null
@@ -60,7 +60,7 @@ RUN --mount=type=bind,source=vendored/chisel,target=/chisel set -eu; \
     rm -rf /rootfs/var/log/dpkg.log /rootfs/var/log/alternatives.log /rootfs/var/log/apt /rootfs/var/cache/ldconfig/aux-cache /rootfs/var/cache/fontconfig
 
 FROM scratch
-ARG SOURCE_DATE_EPOCH=1796335240
+ARG SOURCE_DATE_EPOCH=1796783088
 COPY --from=rootfs /rootfs/ /
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 HEALTHCHECK --interval=10s --timeout=5s --start-period=10s \
@@ -74,7 +74,7 @@ CMD ["-conf", "/etc/coredns/Corefile"]
 # the set a generated kit carries (gen_dockerfile.label_lines). Written by scripts/kit_migrations.py;
 # scripts/retarget.py re-renders it with every retarget. Never edit it by hand.
 LABEL org.opencontainers.image.title="CoreDNS"
-LABEL org.opencontainers.image.version="v1.14.2-CE-ubuntu24.04-r5"
+LABEL org.opencontainers.image.version="v1.14.2-CE-ubuntu24.04-r6"
 LABEL org.opencontainers.image.licenses="Apache-2.0"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/coredns"
 LABEL org.opencontainers.image.vendor="ReadyStack.dev"

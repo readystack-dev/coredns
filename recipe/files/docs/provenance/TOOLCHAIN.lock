@@ -11,7 +11,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1459,
+  "chain_id": 1515,
   "dep_bumps": [
     {
       "module": "golang.org/x/net",
@@ -67,13 +67,13 @@
   "expected_residuals": [],
   "images": [
     {
-      "digest": "sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0",
-      "ref": "golang:1.26.11-bookworm",
+      "digest": "sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff",
+      "ref": "golang:1.26.12-bookworm",
       "role": "builder"
     },
     {
-      "digest": "sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0",
-      "ref": "golang:1.26.11-bookworm",
+      "digest": "sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff",
+      "ref": "golang:1.26.12-bookworm",
       "role": "offline_builder"
     },
     {
@@ -87,15 +87,15 @@
   "schema": "kitforge.toolchain_lock.v1",
   "slug": "coredns",
   "source": {
-    "builder_image": "golang:1.26.11-bookworm",
+    "builder_image": "golang:1.26.12-bookworm",
     "commit": "dd1df4f5db93767a44e37638df44969503b320d2",
     "commit_epoch": 1772772585,
     "go_version_required": "1.25.0",
     "ref": "v1.14.2",
     "repo": "https://github.com/coredns/coredns",
-    "source_date_epoch": 1796335240,
+    "source_date_epoch": 1796783088,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v1.14.2-CE-ubuntu24.04-r5 was cut (2026-12-03T22:00:40Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit dd1df4f5db93, dated 2026-03-06T04:49:45Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v1.14.2-CE-ubuntu24.04-r6 was cut (2026-12-09T02:24:48Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit dd1df4f5db93, dated 2026-03-06T04:49:45Z (source.commit_epoch).",
     "vendor_committed": false
   },
   "version": "v1.14.2"
