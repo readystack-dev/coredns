@@ -37,8 +37,8 @@ ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off
 RUN go build -trimpath -ldflags='-s -w' -o /rs-probe .
 
 # --- the chiselled rootfs, the nonroot user (distroless's: uid/gid 65532), /coredns with its file capability ---------
-FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS rootfs
-ARG SOURCE_DATE_EPOCH=1796783088
+FROM ubuntu:24.04@sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb AS rootfs
+ARG SOURCE_DATE_EPOCH=1797474250
 # setcap (libcap2-bin; libcap2 is in the pinned base) for this stage only: vendored/debs is bind-mounted, never a layer
 RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs dpkg -i /tmp/debs/libcap2-bin_*.deb >/dev/null && \
     command -v setcap >/dev/null
@@ -60,7 +60,7 @@ RUN --mount=type=bind,source=vendored/chisel,target=/chisel set -eu; \
     rm -rf /rootfs/var/log/dpkg.log /rootfs/var/log/alternatives.log /rootfs/var/log/apt /rootfs/var/cache/ldconfig/aux-cache /rootfs/var/cache/fontconfig
 
 FROM scratch
-ARG SOURCE_DATE_EPOCH=1796783088
+ARG SOURCE_DATE_EPOCH=1797474250
 COPY --from=rootfs /rootfs/ /
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 HEALTHCHECK --interval=10s --timeout=5s --start-period=10s \
@@ -74,7 +74,7 @@ CMD ["-conf", "/etc/coredns/Corefile"]
 # the set a generated kit carries (gen_dockerfile.label_lines). Written by scripts/kit_migrations.py;
 # scripts/retarget.py re-renders it with every retarget. Never edit it by hand.
 LABEL org.opencontainers.image.title="CoreDNS"
-LABEL org.opencontainers.image.version="v1.14.2-CE-ubuntu24.04-r6"
+LABEL org.opencontainers.image.version="v1.14.2-CE-ubuntu24.04-r7"
 LABEL org.opencontainers.image.licenses="Apache-2.0"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/coredns"
 LABEL org.opencontainers.image.vendor="ReadyStack.dev"

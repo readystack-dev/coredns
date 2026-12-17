@@ -26,14 +26,14 @@ RUN floor() { e=$(mktemp); cur=$(go list -mod=mod -m -f '{{if .Replace}}{{.Repla
       echo "floor $1: $cur -> $2"; \
       rp=$(go list -mod=mod -m -f '{{if .Replace}}r{{end}}' "$1") || return 1; if [ -n "$rp" ]; then go mod edit -replace="$1=$1@$2"; \
       else go mod edit -require="$1@$2"; fi; } && \
-    floor golang.org/x/net v0.62.0 && floor golang.org/x/crypto v0.56.0 && floor golang.org/x/text v0.41.0 && \
+    floor golang.org/x/net v0.64.0 && floor golang.org/x/crypto v0.56.0 && floor golang.org/x/text v0.41.0 && \
     floor google.golang.org/grpc v1.83.2 && floor github.com/klauspost/compress v1.20.2 && \
     floor github.com/go-jose/go-jose/v4 v4.1.6 && floor github.com/DataDog/dd-trace-go/v2 v2.8.2 && \
     floor go.etcd.io/etcd/api/v3 v3.6.16 && floor go.etcd.io/etcd/client/pkg/v3 v3.6.16 && floor go.etcd.io/etcd/client/v3 v3.6.16 && \
     go mod tidy && go mod vendor && rm -rf .git
 
 # --- 2) the chiselled runtime: gen_dockerfile.py's runtime_base cut (CHISEL_BASE_SLICES + CHISEL_SHELL_SLICES) --------
-FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS chiselcut
+FROM ubuntu:24.04@sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb AS chiselcut
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl file && \
     mkdir -p /debs && cd /debs && apt-get download libcap2-bin && ls -1 /debs && rm -rf /var/lib/apt/lists/*
