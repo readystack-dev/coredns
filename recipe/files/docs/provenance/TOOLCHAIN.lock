@@ -11,7 +11,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1662,
+  "chain_id": 1735,
   "dep_bumps": [
     {
       "module": "golang.org/x/net",
@@ -93,9 +93,9 @@
     "go_version_required": "1.25.0",
     "ref": "v1.14.2",
     "repo": "https://github.com/coredns/coredns",
-    "source_date_epoch": 1797474250,
+    "source_date_epoch": 1798106668,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v1.14.2-CE-ubuntu24.04-r7 was cut (2026-12-17T02:24:10Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit dd1df4f5db93, dated 2026-03-06T04:49:45Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v1.14.2-CE-ubuntu24.04-r8 was cut (2026-12-24T10:04:28Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit dd1df4f5db93, dated 2026-03-06T04:49:45Z (source.commit_epoch).",
     "vendor_committed": false
   },
   "version": "v1.14.2"

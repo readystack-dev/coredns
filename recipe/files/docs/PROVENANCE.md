@@ -1,4 +1,4 @@
-# Provenance — CoreDNS (`v1.14.2-CE-ubuntu24.04-r7`)
+# Provenance — CoreDNS (`v1.14.2-CE-ubuntu24.04-r8`)
 
 Every item below is copied from a record in this archive; the record is named in brackets.
 
@@ -13,18 +13,18 @@ Every item below is copied from a record in this archive; the record is named in
 
 - Method: `source-rebuild-go`; base image `ubuntu:24.04`
 - Compiled with `--network=none` from vendored source, dependencies and base images; BuildKit pinned to `moby/buildkit:v0.31.2` (shipped in `toolchain/`).
-- SOURCE_DATE_EPOCH: `1797474250` [`SOURCE_DATE_EPOCH.txt`]
+- SOURCE_DATE_EPOCH: `1798106668` [`SOURCE_DATE_EPOCH.txt`]
 - Frozen inputs: [`docs/provenance/FREEZE_MANIFEST.json`], build recipe: [`docs/provenance/BUILD_RECIPE.json`].
 
 ## Output
 
-- Published image: `readystack/coredns:v1.14.2-CE-ubuntu24.04-r7` — index digest `sha256:0267be02fdff7b3354a5564466e2cce318cfd1380ceb42f500ffd37012f9d342` [`docs/provenance/LOCKED_DIGEST.txt`]
-- linux/amd64 image digest `sha256:18d1475a68d51dc68212bc411179fe169cad43990b6a917119459b03112f3bf7` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
+- Published image: `readystack/coredns:v1.14.2-CE-ubuntu24.04-r8` — index digest `sha256:719e4893a12dc413fed4c79138e51a5481a115f3ce8c1fc7793c19dc53d00ab9` [`docs/provenance/LOCKED_DIGEST.txt`]
+- linux/amd64 image digest `sha256:dc69104fe7deadb0d43452acd2cd31f369e6df4c6c6cdf0cbea0ff5c41420103` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
 
 ## Attestations and signature
 
 - SBOM + SLSA provenance attached to the image: attached: an SPDX SBOM and SLSA v1 provenance [`docs/provenance/SCOUT_VERDICT.json`]
-- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/coredns:v1.14.2-CE-ubuntu24.04-r7`
+- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/coredns:v1.14.2-CE-ubuntu24.04-r8`
 
 ## Pinned inputs, and why
 
@@ -32,5 +32,5 @@ Every item below is copied from a record in this archive; the record is named in
 
 ## Build trail
 
-- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-coredns-v1.14.2-CE-ubuntu24.04-r7.trail.json`, published beside this archive and signed with the release key (`ReadyStack-coredns-v1.14.2-CE-ubuntu24.04-r7.trail.json.sigstore`), and readable at https://readystack.dev/products/coredns/trail/v1.14.2-CE-ubuntu24.04-r7.
+- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-coredns-v1.14.2-CE-ubuntu24.04-r8.trail.json`, published beside this archive and signed with the release key (`ReadyStack-coredns-v1.14.2-CE-ubuntu24.04-r8.trail.json.sigstore`), and readable at https://readystack.dev/products/coredns/trail/v1.14.2-CE-ubuntu24.04-r8.
 
